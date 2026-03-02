@@ -37,48 +37,9 @@ Steps:
 
 > **Note**: The dataset itself is not committed to this repository due to size and licensing.
 
-### 3. Environment Setup
 
-You can use either Anaconda or a plain Python environment (Python 3.9+ recommended).
 
-**Create and activate a virtual environment (example with conda):**
-
-```bash
-conda create -n lung-cancer-detection python=3.9
-conda activate lung-cancer-detection
-```
-
-**Install dependencies:**
-
-```bash
-pip install numpy pandas matplotlib pillow opencv-python scikit-learn tensorflow keras
-```
-
-If you are using Jupyter from this environment, also install:
-
-```bash
-pip install notebook
-```
-
-### 4. Running the Notebook
-
-1. Start Jupyter:
-
-   ```bash
-   jupyter notebook
-   ```
-
-2. Open `Projects/Lung-Cancer-Detection.ipynb`.
-3. Make sure `data_path` in the notebook points to your downloaded `lung_colon_image_set.zip`.
-4. Run all cells in order:
-   - Imports and environment checks.
-   - Dataset extraction and loading.
-   - Image preprocessing and train/test split.
-   - CNN model definition, compilation, and training.
-   - Evaluation and visualization of results.
-   - Optional: feature extraction with the penultimate layer for dimensionality reduction/visualization.
-
-### 5. Model Architecture (High Level)
+### 3. Model Architecture (High Level)
 
 - **Convolutional blocks**: Multiple `Conv2D` layers with ReLU activation, followed by `BatchNormalization` and `MaxPooling2D`, progressively downsampling the spatial dimensions.
 - **Flattening**: `Flatten` layer to convert feature maps into a vector.
@@ -88,7 +49,7 @@ pip install notebook
 
 This structure is well-suited for learning discriminative features from small image patches.
 
-### 6. Results and Evaluation
+### 4. Results and Evaluation
 
 The notebook includes:
 
@@ -102,7 +63,7 @@ Exact numbers will depend on:
 - Number of epochs.
 - Hardware and other training hyperparameters.
 
-### 7. Reproducibility Notes
+### 5. Reproducibility Notes
 
 - Set random seeds (NumPy, TensorFlow) if you need deterministic behavior.
 - Training a CNN on this dataset can be GPU-intensive; for faster runs, consider:
@@ -110,12 +71,12 @@ Exact numbers will depend on:
   - Training for fewer epochs initially.
   - Using a smaller subset of the dataset when experimenting.
 
-### 8. Repository Structure
+### 6. Repository Structure
 
 Key files and directories:
 
 - `Lung-Cancer-Detection.ipynb` – main notebook with the full pipeline.
-- `lung_image_sets/` – directory created after extracting the dataset (not included in repo).
+- `lung_image_sets/` – directory created after extracting the dataset (not included in repo, you can download it from Kaggle).
 
 You can adapt this project into a Python package or script if you prefer a non-notebook workflow.
 
@@ -123,4 +84,5 @@ You can adapt this project into a Python package or script if you prefer a non-n
 
 - Please check the original dataset source (Kaggle) for **dataset license and citation requirements**.
 - The code in this repository can be used and modified for educational and research purposes. If you use it in a publication, consider citing the original dataset and this repository.
+
 
